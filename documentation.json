@@ -1,0 +1,169 @@
+{
+  "name": "@sharadox/showcase-web-library",
+  "description": "Show one site's live components on another: an inert demo frame, portals that keep the guest's look, and files served from the guest's own address.",
+  "homepage": "https://sharadox.com/en/documentation/showcase-web-library",
+  "install": "pnpm add @sharadox/showcase-web-library",
+  "guide": "Show one site's live components on another, as they are at home: a portfolio page runs a client's real components instead of pictures of them.\n\n```tsx\nimport { AssetOrigin } from \"@sharadox/showcase-web-library/asset-origin\";\nimport { Guest } from \"@sharadox/showcase-web-library/guest\";\n\n// In the guest site's library: its look (colors, type, base styles) on a wrapper class.\n<Guest className={styles.look} look={styles.look}>\n  <AssetOrigin origin=\"https://luispiresdecor.com\">\n    <Work locale=\"en\" />\n  </AssetOrigin>\n</Guest>;\n```\n\n| Import           | What it does                                                                                                                                                                                                                                                                                                                     |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `…/guest`        | `<Guest className? style? look>`: the demo frame. Marked `data-guest`, so the host's global rules leave it alone and pointer-web-library's `Cursor` shows the system cursor over it. Its links do nothing (a demo shouldn't leave for the guest's pages); buttons, filters and dragging still work. `GuestContext` holds `look`. |\n| `…/portal`       | `<Portal>`: draws at the end of `<body>` (a full-screen viewer), browser only. Inside a `Guest`, it wraps what it draws in the guest's look and `data-guest`, so it looks the same as at home.                                                                                                                                   |\n| `…/asset-origin` | `<AssetOrigin origin>`, `useAsset(path)`, `useAssets()`: the guest's own files (photos, logos) keep their paths and load from its address.                                                                                                                                                                                       |\n\nThe guest's components use `Portal` and `useAsset` for everything they draw elsewhere or load from their site; at home, both change nothing.",
+  "modules": [
+    {
+      "name": "asset-origin",
+      "summary": "",
+      "exports": [
+        {
+          "name": "AssetOrigin",
+          "kind": "component",
+          "import": "@sharadox/showcase-web-library/asset-origin",
+          "signatures": ["AssetOrigin(properties: AssetOriginProperties): Element"],
+          "summary": "Serves the site's own files from another address, for its components shown on another site (a showcase): photos\nand logos inside keep their paths, and load from `origin`. On the site itself there's nothing to wrap.",
+          "examples": ["<AssetOrigin origin=\"https://luispiresdecor.com\"><Work locale=\"en\" /></AssetOrigin>"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "useAsset",
+          "kind": "function",
+          "import": "@sharadox/showcase-web-library/asset-origin",
+          "signatures": ["useAsset(path: string): string"],
+          "summary": "A site file's address: unchanged on the site, or on the origin an `AssetOrigin` around it names.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "useAssets",
+          "kind": "function",
+          "import": "@sharadox/showcase-web-library/asset-origin",
+          "signatures": ["useAssets(): (path: string) => string"],
+          "summary": "The same, for several files at once (a list of logos).",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "AssetOriginProperties",
+          "kind": "interface",
+          "import": "@sharadox/showcase-web-library/asset-origin/type",
+          "signatures": ["interface AssetOriginProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "origin",
+              "type": "string",
+              "optional": false,
+              "summary": "Where the site's own files (`/photo/…`, `/brand/…`) are served from, such as \"https://luispiresdecor.com\".",
+              "default": ""
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "guest",
+      "summary": "",
+      "exports": [
+        {
+          "name": "GuestContext",
+          "kind": "constant",
+          "import": "@sharadox/showcase-web-library/guest",
+          "signatures": ["GuestContext: Context<string | null>"],
+          "summary": "The classes that give an element the guest site's look on the host site, or null on the guest site itself. What a\ncomponent draws outside its place in the page (a full-screen viewer, through `Portal`) wears them, so it looks the\nsame there as at home.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "Guest",
+          "kind": "component",
+          "import": "@sharadox/showcase-web-library/guest",
+          "signatures": ["Guest(properties: GuestProperties): Element"],
+          "summary": "The wrapper of one site's components shown on another: marked `data-guest` (the host's global rules leave it alone,\nand pointer-web-library's Cursor steps aside), wearing `className` and `style`, and passing `look` (the classes for\nthe guest's look) to what its components draw elsewhere. It's a demo: its links do nothing when clicked, while\neverything else (buttons, filters, a viewer, dragging) works.",
+          "examples": ["<Guest className={look} look={look}><Work locale=\"en\" /></Guest>"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "GuestProperties",
+          "kind": "interface",
+          "import": "@sharadox/showcase-web-library/guest/type",
+          "signatures": ["interface GuestProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "summary": "Classes of the wrapper itself (the guest's look, plus any placement).",
+              "default": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "look",
+              "type": "string",
+              "optional": false,
+              "summary": "The classes that give an element the guest's look, for what its components draw elsewhere (`Portal`).",
+              "default": ""
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "portal",
+      "summary": "",
+      "exports": [
+        {
+          "name": "Portal",
+          "kind": "component",
+          "import": "@sharadox/showcase-web-library/portal",
+          "signatures": ["Portal(properties: PortalProperties): ReactPortal | null"],
+          "summary": "Draws its children at the end of the page's body, above everything, in the browser only (nothing on the server).\nShown on another site (inside a Showcase), they are wrapped in the site's own look and marked `data-guest`, so they\nlook as they do here and the host's global rules leave them alone.",
+          "examples": ["<Portal><div className={styles.viewer}>…</div></Portal>"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "PortalProperties",
+          "kind": "interface",
+          "import": "@sharadox/showcase-web-library/portal/type",
+          "signatures": ["interface PortalProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}

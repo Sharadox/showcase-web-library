@@ -1,9 +1,55 @@
 # @sharadox/showcase-web-library
 
-> Show one site's live components on another site (a portfolio running a client's real components), looking and behaving as at home.
+> Show one site's live components on another: an inert demo frame, portals that keep the guest's look, and files served from the guest's own address.
 
-- /guest: <Guest className? style? look children> — the demo frame: data-guest (host global rules and pointer-web-library's Cursor step aside), its links do nothing when clicked (other controls work); GuestContext holds `look` (the classes for the guest's look)
-- /portal: <Portal children> — draws at the end of <body>, browser only (nothing on the server); inside a Guest it wraps in the guest's look (className = look, data-guest, display: contents)
-- /asset-origin: <AssetOrigin origin children>, useAsset(path) → `${origin}${path}`, useAssets() → (path) => … — the guest's own files load from its own address; unchanged outside
-- Peer: react. License: Sharadox Open Source License 0.3.0
-- Changes by version: CHANGELOG.md (in the package)
+Full documentation: https://sharadox.com/en/documentation/showcase-web-library
+
+Show one site's live components on another, as they are at home: a portfolio page runs a client's real components instead of pictures of them.
+
+```tsx
+import { AssetOrigin } from "@sharadox/showcase-web-library/asset-origin";
+import { Guest } from "@sharadox/showcase-web-library/guest";
+
+// In the guest site's library: its look (colors, type, base styles) on a wrapper class.
+<Guest className={styles.look} look={styles.look}>
+  <AssetOrigin origin="https://luispiresdecor.com">
+    <Work locale="en" />
+  </AssetOrigin>
+</Guest>;
+```
+
+| Import           | What it does                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `…/guest`        | `<Guest className? style? look>`: the demo frame. Marked `data-guest`, so the host's global rules leave it alone and pointer-web-library's `Cursor` shows the system cursor over it. Its links do nothing (a demo shouldn't leave for the guest's pages); buttons, filters and dragging still work. `GuestContext` holds `look`. |
+| `…/portal`       | `<Portal>`: draws at the end of `<body>` (a full-screen viewer), browser only. Inside a `Guest`, it wraps what it draws in the guest's look and `data-guest`, so it looks the same as at home.                                                                                                                                   |
+| `…/asset-origin` | `<AssetOrigin origin>`, `useAsset(path)`, `useAssets()`: the guest's own files (photos, logos) keep their paths and load from its address.                                                                                                                                                                                       |
+
+The guest's components use `Portal` and `useAsset` for everything they draw elsewhere or load from their site; at home, both change nothing.
+
+## Install
+
+```sh
+pnpm add @sharadox/showcase-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/showcase-web-library.
+
+### `@sharadox/showcase-web-library/asset-origin`
+
+- `AssetOrigin(properties: AssetOriginProperties): Element`: Serves the site's own files from another address, for its components shown on another site (a showcase): photos and logos inside keep their paths, and load from `origin`.
+- `useAsset(path: string): string`: A site file's address: unchanged on the site, or on the origin an `AssetOrigin` around it names.
+- `useAssets(): (path: string) => string`: The same, for several files at once (a list of logos).
+- `interface AssetOriginProperties`
+
+### `@sharadox/showcase-web-library/guest`
+
+- `GuestContext: Context<string | null>`: The classes that give an element the guest site's look on the host site, or null on the guest site itself.
+- `Guest(properties: GuestProperties): Element`: The wrapper of one site's components shown on another: marked `data-guest` (the host's global rules leave it alone, and pointer-web-library's Cursor steps aside), wearing `className` and `style`, and passing `look` (the classes for the guest's look) to what its components draw elsewhere.
+- `interface GuestProperties`
+
+### `@sharadox/showcase-web-library/portal`
+
+- `Portal(properties: PortalProperties): ReactPortal | null`: Draws its children at the end of the page's body, above everything, in the browser only (nothing on the server).
+- `interface PortalProperties`

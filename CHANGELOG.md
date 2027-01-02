@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/showcase-web-library`, newest first.
 
+## 0.1.5
+
+Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+
 ## 0.1.4
 
 Luis Pires Decor: account system 0.41 and the Application, open only to the owner
